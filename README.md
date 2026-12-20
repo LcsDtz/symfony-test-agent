@@ -4,6 +4,10 @@ Un agent [Claude Code](https://code.claude.com/docs) spécialisé dans la **stra
 
 L'agent analyse un projet Symfony existant, inventorie ce qui est testé ou non, choisit le bon niveau de test pour chaque comportement, génère les tests, les exécute, puis en fait une revue critique. Il ne modifie jamais le code métier.
 
+## Problème résolu
+
+Sur un projet Symfony existant, les tests manquent, ou ils sont écrits au mauvais niveau : trop de doublures, trop couplés à l'implémentation, ou lents parce que tout passe par la base. L'agent choisit le niveau de test adapté à chaque comportement, écrit les tests, les exécute et les critique, sans jamais toucher au code métier.
+
 ## Contenu du dépôt
 
 ```
@@ -20,6 +24,13 @@ L'agent analyse un projet Symfony existant, inventorie ce qui est testé ou non,
 ```
 
 **Répartition des rôles.** L'agent définit la **méthode de travail** ; les Skills apportent les **connaissances techniques** et sont chargées à la demande, selon la classe analysée.
+
+| Skill | Quand l'agent le charge |
+|---|---|
+| `symfony` | analyser un projet, comprendre le rôle d'une classe, choisir `TestCase`, `KernelTestCase` ou `WebTestCase` |
+| `phpunit` | écrire ou relire un test : assertions, exceptions, data providers, doublures, isolation |
+| `doctrine` | entités, repositories, requêtes, transactions : test unitaire avec doublures ou intégration avec vraie base |
+| `mocking` | décider quoi doubler, choisir mock, stub, spy ou fake, isoler un SDK externe |
 
 ## Ce que fait l'agent
 
@@ -115,6 +126,19 @@ Le hook peut être testé sans lancer l'agent, en lui envoyant une entrée simul
   powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\.claude\hooks\symfony-test-agent-guard.ps1
 # → aucune sortie : flux de permissions normal
 ```
+
+## Sécurité et permissions
+
+- **Outils autorisés** (en-tête de l'agent) : `Read`, `Grep`, `Glob`, `Write`, `Edit`, `Bash`, `PowerShell`, `Skill`. L'agent peut donc écrire et exécuter des commandes : la protection repose sur le hook décrit plus haut et sur ses règles écrites.
+- **Aucun secret dans ce dépôt.** Le chemin du hook dans l'en-tête de l'agent est un modèle (`C:/Users/<utilisateur>/…`) à adapter à votre machine.
+- Les tests sont exécutés sur le projet de l'utilisateur : utiliser une base de test dédiée, jamais une base de production.
+
+## Tests et limites connues
+
+- **Aucun test automatisé ni scénario de validation de l'agent n'est versionné dans ce dépôt.** Le comportement de l'agent (choix du niveau de test, qualité des tests générés) n'est donc pas démontré ici ; il dépend du modèle et du projet analysé.
+- Seul le hook peut être vérifié à la main, avec les deux commandes de la section « Vérifier le hook ».
+- Limites du hook : voir « Protection du code métier ». Il est écrit pour Windows et PowerShell ; sur macOS ou Linux, il doit être adapté.
+- Les Skills décrivent PHPUnit 9 à 13, Symfony 5.4 à 8 et Doctrine ORM 2/3 : sur une version plus récente, l'agent doit vérifier le comportement réel dans `vendor/`.
 
 ## Versions couvertes
 

@@ -14,7 +14,7 @@ hooks:
               "-ExecutionPolicy",
               "Bypass",
               "-File",
-              "C:/Users/jeugf/.claude/hooks/symfony-test-agent-guard.ps1",
+              "C:/Users/<utilisateur>/.claude/hooks/symfony-test-agent-guard.ps1",
             ]
           timeout: 20
           onFailure: "block"
