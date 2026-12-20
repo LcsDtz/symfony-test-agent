@@ -1,5 +1,7 @@
 # Agent Symfony pour des tests PHP UNIT
 
+> 🎯 **Pourquoi ce projet ?** Ce projet d'agent a pour but de renforcer mon CV et mon portfolio : https://lucas-dentz-portfolio.vercel.app
+
 Un agent [Claude Code](https://code.claude.com/docs) spécialisé dans la **stratégie de tests Symfony / PHPUnit**, accompagné de quatre Skills de référence technique et d'un hook qui protège le code métier.
 
 L'agent analyse un projet Symfony existant, inventorie ce qui est testé ou non, choisit le bon niveau de test pour chaque comportement, génère les tests, les exécute, puis en fait une revue critique. Il ne modifie jamais le code métier.
